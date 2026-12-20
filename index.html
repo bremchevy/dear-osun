@@ -273,7 +273,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 <a href="#gallery">Gallery — All photos ↗</a>
 <a href="story.html">Story — Beginning to today ↗</a></div>
 <img src="real/grove-01.jpg" alt="Osun River"></section><section class=people><div class=full><img src="real/grove-sunset.jpg"></div>
-<div class=people-copy><h2>The people<br><em>make the place.</em></h2><div><p>Beyond its landscapes and landmarks are the people who give Osun its identity.</p><a class=link href="#people-grid">Meet the people ↗</a></div></div></section>
+<div class=people-copy><h2>The people<br><em>make the place.</em></h2><div><p>Beyond its landscapes and landmarks are the people who give Osun its identity.</p><a class=link href="people.html">Meet the people ↗</a></div></div></section>
 
 
 <section class=dimensions id=dimensions>
@@ -286,9 +286,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 <article class="dim reveal"><div class=ph><img src="real/oau.jpg"></div><small>05</small><h3>Education</h3><p>Universities, institutions and educational opportunities.</p></article>
 <article class="dim reveal"><div class=ph><img src="real/mbari.jpg"></div><small>06</small><h3>People &amp; Lifestyle</h3><p>Food, language, traditions and everyday life.</p></article>
 </div></section>
-<section id=people-grid><div class=kicker style="padding:0 5%">(People)</div><h2 style="padding:20px 5% 40px;margin:0">Meet the <em>people.</em></h2><div class=faces><button class=face onclick="showPerson(0)"><img src="real/ede-market.jpg"><b>The Farmers</b></button><button class=face onclick="showPerson(1)"><img src="real/mbari.jpg"><b>The Artists</b></button><button class=face onclick="showPerson(2)"><img src="real/ede-market.jpg"><b>The Traders</b></button><button class=face onclick="showPerson(3)"><img src="real/oau.jpg"><b>The Students</b></button><button class=face onclick="showPerson(4)"><img src="real/ooni-palace.jpg"><b>The Rulers</b></button><button class=face onclick="showPerson(5)"><img src="real/shrine-sunset.jpg"><b>The Festival Keepers</b></button></div>
-<div class=person-detail id=personDetail><img id=pdImg><div><h3 id=pdTitle style="font-family:'Instrument Serif',serif;font-size:52px;font-weight:400;margin:0 0 20px"></h3><p id=pdText style="font-size:19px;line-height:1.75;color:#292929"></p></div></div></section>
-<script>const PEOPLE=[["The Farmers", "real/ede-market.jpg", "Cocoa, cassava, yam and cashew — agriculture is Osun economy backbone."], ["The Artists", "real/mbari.jpg", "Osogbo artists of Mbari Mbayo made the city a global art centre."], ["The Traders", "real/ede-market.jpg", "Markets in Ede, Osogbo and Ilesa keep commerce alive daily."], ["The Students", "real/oau.jpg", "OAU Ile-Ife and universities across Osun draw students nationwide."], ["The Rulers", "real/ooni-palace.jpg", "Ooni, Ataoja, Owa Obokun, Timi, Oluwo — traditional institutions endure."], ["The Festival Keepers", "real/shrine-sunset.jpg", "Osun-Osogbo, Olojo, Iwude Ijesha — festivals anchor the year."]];function showPerson(i){const p=PEOPLE[i];document.getElementById('pdImg').src=p[1];document.getElementById('pdTitle').textContent=p[0];document.getElementById('pdText').textContent=p[2];const d=document.getElementById('personDetail');d.classList.add('open');d.scrollIntoView({behavior:'smooth'})}</script><section class=stories id=stories>
+<section class=stories id=stories>
 <div class=section-head><h2>Stories.</h2><a class=link href="#gallery">All stories ↗</a></div>
 <div class=story-grid>
 <article class="story reveal"><div class=ph><img src="real/grove-sunset.jpg"></div><small>Culture</small><h3>A river and a living tradition.</h3><span>5 min read</span></article>
