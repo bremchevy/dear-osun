@@ -207,18 +207,26 @@ document.querySelectorAll('.timeline > *').forEach(el=>{
 });
 document.querySelector('.hist-img img').style.transition='opacity .45s ease';
 </script>
+
 <script>
 (function(){
  const title=document.getElementById('typeTitle');
  const text='Dear Osun.';
- [...text].forEach((c,i)=>{
-  const span=document.createElement('span');
-  span.className='ch'+(i>=5?' it':'');
-  span.textContent=c===' '?'\u00a0':c;
-  span.style.animationDelay=(0.25+i*0.16)+'s';
-  title.appendChild(span);
- });
- const caret=document.createElement('span');caret.className='type-caret';title.appendChild(caret);
- setTimeout(()=>caret.remove(),0.25*1000+text.length*160+1400);
+ const caret=document.createElement('span');caret.className='type-caret';
+ let i=0;
+ function type(){
+  title.innerHTML='';
+  [...text.slice(0,i)].forEach((c,j)=>{
+   const span=document.createElement('span');
+   span.className=j>=5?'it':'';
+   span.style.fontStyle=j>=5?'italic':'normal';
+   span.textContent=c===' '?'\u00a0':c;
+   title.appendChild(span);
+  });
+  title.appendChild(caret);
+  if(i<text.length){i++;setTimeout(type,120+Math.random()*170);}
+  else setTimeout(()=>caret.remove(),1600);
+ }
+ setTimeout(type,350);
 })();
 </script></body></html>
