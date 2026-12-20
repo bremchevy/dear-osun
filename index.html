@@ -248,6 +248,12 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 .dim-side b{font-family:'Instrument Serif',serif;font-size:24px;font-weight:400;display:block}
 .dim-side span{color:#666;font-size:14px;line-height:1.5}
 @media(max-width:760px){.dim-wrap{grid-template-columns:1fr}.dim-side{position:static}}
+
+.dim-card{position:relative}
+.dim-card .dim-info{position:absolute;inset:auto 0 0 0;background:rgba(17,17,17,.88);color:#fff;padding:22px;opacity:0;transform:translateY(12px);transition:.35s;pointer-events:none}
+.dim-card:hover .dim-info{opacity:1;transform:none}
+.dim-info b{font-family:'Instrument Serif',serif;font-size:26px;font-weight:400;display:block;margin-bottom:6px}
+.dim-info span{font-size:14px;line-height:1.6}
 </style></head><body id=top>
 <div class=wrap>
 <nav><a class=logo href="#top"><img src="real/seal.png" alt="Osun seal" style="width:46px;height:46px;border-radius:50%;vertical-align:middle"></a><div class=links><a href="#places">Discover</a><a href="#history">History</a><a href="#stories">Stories</a><a href="#gallery">Gallery</a></div></nav>
