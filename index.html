@@ -183,6 +183,18 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 .detail-stack figure{top:0}
 .detail-grid>div:last-child{overflow:hidden}
 @media(max-width:760px){.detail{overflow:auto!important}.detail-inner{height:auto}.detail-stack{overflow:visible!important;height:auto}}
+
+.detail{overflow:auto!important}
+.detail-inner{height:auto!important;display:block}
+.detail-grid{grid-template-columns:1fr!important}
+.detail-stack{display:grid!important;grid-template-columns:2fr 1fr!important;gap:24px!important;overflow:visible!important;height:auto!important}
+.detail-stack figure{position:static!important;transform:none!important;margin:0!important}
+.detail-stack figure:first-child{grid-row:span 2}
+.detail-stack img{height:100%!important;object-fit:cover;box-shadow:none}
+.detail-grid>div:last-child{columns:2;column-gap:52px;overflow:visible;margin-top:52px}
+.detail-grid p{break-inside:avoid}
+.facts{break-inside:avoid}
+@media(max-width:760px){.detail-stack{grid-template-columns:1fr!important}.detail-grid>div:last-child{columns:1}}
 </style></head><body id=top>
 <div class=wrap>
 <nav><a class=logo href="#top">Dear Osun.</a><div class=links><a href="#places">Discover</a><a href="#history">History</a><a href="#stories">Stories</a><a href="#gallery">Gallery</a></div></nav>
@@ -332,13 +344,13 @@ document.querySelector('.hist-img img').style.transition='opacity .45s ease';
 </script>
 <script>
 const placeDetails=[
- {title:'Erin-Ijesha Waterfalls',cat:'Nature / Erin-Ijesha',img:'real/falls2.jpg',stack:[['real/falls2.jpg','Olumirin Waterfalls'],['real/olumirin-tree.jpg','Forest at Erin-Ijesha'],['real/erinmo-rock.jpg','Erinmo Rock, nearby']],
+ {title:'Erin-Ijesha Waterfalls',cat:'Nature / Erin-Ijesha',img:'real/falls2.jpg',stack:[['real/falls2.jpg','Olumirin Waterfalls'],['real/olumirin-tree.jpg','Forest at Erin-Ijesha'],['real/erinmo-rock.jpg','Erinmo Rock, nearby'],['real/falls.jpg','Olumirin entrance'],['real/grove-forest.jpg','Forest canopy']],
   facts:[['Location','Erin-Ijesha, Oriade LGA'],['Known as','Olumirin Waterfalls'],['Levels','Seven cascading levels'],['Best for','Nature, hiking, photography']],
   body:['Tucked into the green hills near Erin-Ijesha, Olumirin is Osun at its most elemental — cold water falling through forest, rock and mist. The falls descend in seven levels, each one a small world of pools, wet stone and thick vegetation.','Local tradition holds that the water has healing and purifying power, and visitors have come here for generations to bathe, pray and simply stand inside the sound of falling water. The climb rewards patience: higher levels open into wider views over the surrounding hills.','For a photographer, Erin-Ijesha is about texture — white water against dark rock, leaves catching light, mist softening everything. It is the wild counterpoint to Osun’s sacred and royal places.']},
- {title:'Osun-Osogbo Sacred Grove',cat:'Heritage / Osogbo',img:'real/grove-01.jpg',stack:[['real/grove-01.jpg','Osun River through the grove'],['real/grove-entrance.jpg','Grove entrance'],['real/shrine-sunset.jpg','Shrine sunset'],['real/first-palace.jpg','First Palace']],
+ {title:'Osun-Osogbo Sacred Grove',cat:'Heritage / Osogbo',img:'real/grove-01.jpg',stack:[['real/grove-01.jpg','Osun River through the grove'],['real/grove-entrance.jpg','Grove entrance'],['real/shrine-sunset.jpg','Shrine sunset'],['real/first-palace.jpg','First Palace'],['real/grove-forest.jpg','Sacred forest'],['real/mbari.jpg','Mbari Mbayo art']],
   facts:[['Location','Osogbo'],['Status','UNESCO World Heritage Site, 2005'],['River','Osun River'],['Best for','Heritage, spirituality, art']],
   body:['On the edge of Osogbo, the Sacred Grove protects one of the last remaining stretches of primary high forest in southern Nigeria — and one of its most sacred landscapes. The Osun River winds through ancient trees, shrines and monumental sculptures.','The grove is dedicated to Osun, goddess of fertility and the river. Every year, the Osun-Osogbo Festival draws devotees and visitors from across the world to honour her, in a celebration recognised by UNESCO as a masterpiece of oral and intangible heritage.','Artists including Susanne Wenger and the New Sacred Art movement filled the grove with expressive concrete sculptures that now feel inseparable from the forest itself. Walking here is slow, shaded and reverent — a museum that breathes.']},
- {title:"Ooni’s Palace",cat:'Royalty / Ile-Ife',img:'real/opa.jpg',stack:[['real/opa.jpg','Oranmiyan, Ile-Ife'],['real/oduduwa.jpg','Oduduwa'],['real/ife-aerial.jpg','Ile-Ife from above']],
+ {title:"Ooni’s Palace",cat:'Royalty / Ile-Ife',img:'real/opa.jpg',stack:[['real/opa.jpg','Oranmiyan, Ile-Ife'],['real/oduduwa.jpg','Oduduwa'],['real/ife-aerial.jpg','Ile-Ife from above'],['real/osogbo-palace.jpg','Palace architecture'],['real/grove-entrance.jpg','Heritage entrance']],
   facts:[['Location','Ile-Ife'],['Title','Ooni of Ife'],['Significance','Spiritual head of Yoruba people'],['Best for','History, royalty, culture']],
   body:['Ile-Ife is regarded as the cradle of Yoruba civilisation, the place where, in Yoruba cosmology, the world began. At its heart stands the palace of the Ooni, the spiritual head of the Yoruba people.','The palace is both a royal court and a living archive — courtyards, shrines, regalia and centuries of protocol. Festivals, coronations and visits from dignitaries across the diaspora all pass through its gates.','Nearby landmarks such as the Opa Oranmiyan staff and the museum’s famous bronze and terracotta heads connect the palace to Ife’s golden age of art, roughly a thousand years ago, when its sculptors produced works now treasured in museums worldwide.']},
  {title:'Obafemi Awolowo University',cat:'Architecture / Ile-Ife',img:'real/oau.jpg',stack:[['real/oau.jpg','Obafemi Awolowo University'],['real/fountain.jpg','Fountain University, Osogbo'],['real/redeemers-ede.jpg',"Redeemer's University, Ede"]],
