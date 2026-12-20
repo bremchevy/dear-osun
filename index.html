@@ -130,6 +130,23 @@ footer{border-top:1px solid #e5e5e5;padding:54px 5% 34px}
 html{scroll-behavior:smooth}
 section[id],div[id]{scroll-margin-top:24px}
 footer a:hover{text-decoration:underline;text-underline-offset:4px}
+
+.place{cursor:pointer}
+.detail{position:fixed;inset:0;background:#fff;z-index:30;overflow:auto;display:none}
+.detail.open{display:block}
+.detail-inner{padding:34px 5% 90px}
+.detail-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5e5e5;padding-bottom:20px;font-size:14px}
+.detail-top button{border:0;background:none;font-size:32px;cursor:pointer}
+.detail h2{font-size:clamp(56px,8vw,118px);margin:54px 0 18px}
+.detail .sub{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#666}
+.detail-img{margin:42px 0;overflow:hidden;border-radius:44px 44px 0 0}
+.detail-img img{width:100%;display:block}
+.detail-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:64px}
+.detail-grid p{font-size:19px;line-height:1.75;color:#292929;margin:0 0 26px}
+.facts{border-top:1px solid #111}
+.facts div{display:flex;justify-content:space-between;gap:24px;padding:16px 0;border-bottom:1px solid #e5e5e5;font-size:15px}
+.facts span{color:#666}
+@media(max-width:760px){.detail-grid{grid-template-columns:1fr}}
 </style></head><body id=top>
 <div class=wrap>
 <nav><a class=logo href="#top">Dear Osun.</a><div class=links><a href="#places">Discover</a><a href="#history">History</a><a href="#stories">Stories</a><a href="#gallery">Gallery</a></div></nav>
@@ -175,6 +192,13 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 <div class=g-grid id=ggrid></div>
 </section>
 <div class=lightbox id=lightbox><button id=lbClose aria-label="Close">×</button><img id=lbImg><div class=lb-cap id=lbCap></div></div>
+
+<div class=detail id=detail><div class=detail-inner>
+<div class=detail-top><b>Dear Osun.</b><span id=dCat></span><button id=dClose aria-label="Close">×</button></div>
+<div class=sub id=dSub style="margin-top:54px"></div><h2 id=dTitle></h2>
+<div class=detail-img><img id=dImg></div>
+<div class=detail-grid><div class=facts id=dFacts></div><div id=dBody></div></div>
+</div></div>
 <footer><div class=foot-grid><div>An independent visual<br>exploration of Osun<br>State, Nigeria.</div><div><a href="#places">Discover</a><br><a href="#history">History</a><br><a href="#stories">Stories</a><br><a href="#gallery">Gallery</a></div><div><a href="#dimensions">Dimensions</a><br><a href="#gallery">Credits</a><br><a href="#history">References</a><br><a href="#top">Contact</a></div></div>
 <div class=giant>Dear Osun.</div><div class=small><span>© Dear Osun</span><span>Designed by Brem Chevy</span><a href="#top">Back to top ↑</a></div></footer>
 
@@ -270,4 +294,34 @@ document.querySelector('.hist-img img').style.transition='opacity .45s ease';
  }
  setTimeout(type,350);
 })();
+</script>
+<script>
+const placeDetails=[
+ {title:'Erin-Ijesha Waterfalls',cat:'Nature / Erin-Ijesha',img:'real/falls2.jpg',
+  facts:[['Location','Erin-Ijesha, Oriade LGA'],['Known as','Olumirin Waterfalls'],['Levels','Seven cascading levels'],['Best for','Nature, hiking, photography']],
+  body:['Tucked into the green hills near Erin-Ijesha, Olumirin is Osun at its most elemental — cold water falling through forest, rock and mist. The falls descend in seven levels, each one a small world of pools, wet stone and thick vegetation.','Local tradition holds that the water has healing and purifying power, and visitors have come here for generations to bathe, pray and simply stand inside the sound of falling water. The climb rewards patience: higher levels open into wider views over the surrounding hills.','For a photographer, Erin-Ijesha is about texture — white water against dark rock, leaves catching light, mist softening everything. It is the wild counterpoint to Osun’s sacred and royal places.']},
+ {title:'Osun-Osogbo Sacred Grove',cat:'Heritage / Osogbo',img:'real/grove-01.jpg',
+  facts:[['Location','Osogbo'],['Status','UNESCO World Heritage Site, 2005'],['River','Osun River'],['Best for','Heritage, spirituality, art']],
+  body:['On the edge of Osogbo, the Sacred Grove protects one of the last remaining stretches of primary high forest in southern Nigeria — and one of its most sacred landscapes. The Osun River winds through ancient trees, shrines and monumental sculptures.','The grove is dedicated to Osun, goddess of fertility and the river. Every year, the Osun-Osogbo Festival draws devotees and visitors from across the world to honour her, in a celebration recognised by UNESCO as a masterpiece of oral and intangible heritage.','Artists including Susanne Wenger and the New Sacred Art movement filled the grove with expressive concrete sculptures that now feel inseparable from the forest itself. Walking here is slow, shaded and reverent — a museum that breathes.']},
+ {title:"Ooni’s Palace",cat:'Royalty / Ile-Ife',img:'real/opa.jpg',
+  facts:[['Location','Ile-Ife'],['Title','Ooni of Ife'],['Significance','Spiritual head of Yoruba people'],['Best for','History, royalty, culture']],
+  body:['Ile-Ife is regarded as the cradle of Yoruba civilisation, the place where, in Yoruba cosmology, the world began. At its heart stands the palace of the Ooni, the spiritual head of the Yoruba people.','The palace is both a royal court and a living archive — courtyards, shrines, regalia and centuries of protocol. Festivals, coronations and visits from dignitaries across the diaspora all pass through its gates.','Nearby landmarks such as the Opa Oranmiyan staff and the museum’s famous bronze and terracotta heads connect the palace to Ife’s golden age of art, roughly a thousand years ago, when its sculptors produced works now treasured in museums worldwide.']},
+ {title:'Obafemi Awolowo University',cat:'Architecture / Ile-Ife',img:'real/oau.jpg',
+  facts:[['Location','Ile-Ife'],['Founded','1961'],['Known for','Modernist campus architecture'],['Best for','Architecture, education']],
+  body:['Obafemi Awolowo University is one of Nigeria’s most beautiful campuses — a modernist masterpiece set into the green hills of Ile-Ife. Its buildings, designed with deep overhangs, courtyards and sculptural concrete, were made for tropical light and rain.','The campus is a city within a city: lecture theatres, halls of residence, a teaching hospital, gardens and a lake, all connected by shaded roads. Generations of Nigerian leaders, writers and scientists passed through here.','For Dear Osun, OAU represents the state’s intellectual dimension — proof that Osun’s story is not only ancient kingdoms and sacred rivers, but also bold modern architecture and ideas.']}
+];
+const detail=document.getElementById('detail');
+document.querySelectorAll('.place').forEach((el,i)=>{
+ el.onclick=()=>{const d=placeDetails[i];if(!d)return;
+  document.getElementById('dTitle').textContent=d.title;
+  document.getElementById('dSub').textContent=d.cat;
+  document.getElementById('dCat').textContent='Selected Places';
+  document.getElementById('dImg').src=d.img;
+  document.getElementById('dFacts').innerHTML=d.facts.map(f=>`<div><span>${f[0]}</span><b>${f[1]}</b></div>`).join('');
+  document.getElementById('dBody').innerHTML=d.body.map(t=>`<p>${t}</p>`).join('');
+  detail.classList.add('open');detail.scrollTop=0;document.body.style.overflow='hidden';};
+});
+function closeDetail(){detail.classList.remove('open');document.body.style.overflow=''}
+document.getElementById('dClose').onclick=closeDetail;
+addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail()});
 </script></body></html>
