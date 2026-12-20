@@ -126,14 +126,18 @@ footer{border-top:1px solid #e5e5e5;padding:54px 5% 34px}
 
 .hero-img,.ph,.hist-img,.full,.g-grid figure{border-radius:44px 44px 0 0!important}
 @media(max-width:760px){.hero-img,.ph,.hist-img,.full,.g-grid figure{border-radius:28px 28px 0 0!important}}
-</style></head><body>
+
+html{scroll-behavior:smooth}
+section[id],div[id]{scroll-margin-top:24px}
+footer a:hover{text-decoration:underline;text-underline-offset:4px}
+</style></head><body id=top>
 <div class=wrap>
-<nav><a class=logo href="#">Dear Osun.</a><div class=links><a href="#places">Discover</a><a href="#history">History</a><a href="#stories">Stories</a><a href="#gallery">Gallery</a></div></nav>
+<nav><a class=logo href="#top">Dear Osun.</a><div class=links><a href="#places">Discover</a><a href="#history">History</a><a href="#stories">Stories</a><a href="#gallery">Gallery</a></div></nav>
 <header class=hero-head><h1 id=typeTitle aria-label="Dear Osun."></h1><div class="hero-side fade-up" style="animation-delay:1.5s"><b>Nigeria, West Africa</b>A visual exploration of place, people and culture.</div></header>
 <div class="hero-img edge-leaf fade-up" style="animation-delay:1.9s"><img src="real/shrine-sunset.jpg" alt="Shrine Sunset, Osun River"></div>
 <div class=caption><span><b id=heroNum>01 / 08</b>&nbsp;&nbsp; <span id=heroName>Shrine Sunset, Osun River</span></span><span>Osun State, Nigeria&nbsp;&nbsp; <button class=arrow id=prevHero aria-label="Previous photo">←</button> <button class=arrow id=nextHero aria-label="Next photo">→</button></span></div>
-<section class=intro><div class=kicker>(01) &nbsp; About Osun</div><div><p>Osun is a place of <em>ancient stories,</em> sacred landscapes and <em>living traditions.</em><br><br>A place where the past and present exist side by side.</p><a class=link href="#">Discover Osun ↗</a></div></section>
-<div class=section-head><h2>Selected <em>places.</em></h2><a class=link href="#">View all ↗</a></div>
+<section class=intro><div class=kicker>(01) &nbsp; About Osun</div><div><p>Osun is a place of <em>ancient stories,</em> sacred landscapes and <em>living traditions.</em><br><br>A place where the past and present exist side by side.</p><a class=link href="#places">Discover Osun ↗</a></div></section>
+<div class=section-head><h2>Selected <em>places.</em></h2><a class=link href="#gallery">View all ↗</a></div>
 <section class=places id=places>
 <article class=place><div class="ph wide"><img src="real/falls2.jpg"></div><div class=meta><h3>Erin-Ijesha Waterfalls</h3><span>Nature / Erin-Ijesha ↗</span></div></article>
 <article class=place><div class="ph tall"><img src="real/grove-01.jpg"></div><div class=meta><h3>Osun-Osogbo Sacred Grove</h3><span>Heritage / Osogbo ↗</span></div></article>
@@ -142,10 +146,10 @@ footer{border-top:1px solid #e5e5e5;padding:54px 5% 34px}
 </section>
 </div>
 <section class=history id=history><div class=section-head style="border:0;padding-top:0"><h2>A brief <em>history.</em></h2></div>
-<div class=hist-grid><div class=hist-img><img src="real/oduduwa.jpg"></div><div class=hist-copy><div class=kicker>01 / The Origins</div><h2 style="font-size:64px;margin:22px 0">Where it all began.</h2><p>Long before the creation of Osun State, the region was home to influential Yoruba communities and kingdoms.</p><a class=link href="#">Read the story ↗</a></div></div>
+<div class=hist-grid><div class=hist-img><img src="real/oduduwa.jpg"></div><div class=hist-copy><div class=kicker>01 / The Origins</div><h2 style="font-size:64px;margin:22px 0">Where it all began.</h2><p>Long before the creation of Osun State, the region was home to influential Yoruba communities and kingdoms.</p><a class=link href="#stories">Read the story ↗</a></div></div>
 <div class=timeline><b>Early History ●</b><span>1877 ○</span><span>1960 ○</span><span>1991 ○</span><span>2005 ○</span></div></section>
 <section class=people><div class=full><img src="real/grove-sunset.jpg"></div>
-<div class=people-copy><h2>The people<br><em>make the place.</em></h2><div><p>Beyond its landscapes and landmarks are the people who give Osun its identity.</p><a class=link href="#">Meet the people ↗</a></div></div></section>
+<div class=people-copy><h2>The people<br><em>make the place.</em></h2><div><p>Beyond its landscapes and landmarks are the people who give Osun its identity.</p><a class=link href="#dimensions">Meet the people ↗</a></div></div></section>
 
 
 <section class=dimensions id=dimensions>
@@ -171,8 +175,8 @@ footer{border-top:1px solid #e5e5e5;padding:54px 5% 34px}
 <div class=g-grid id=ggrid></div>
 </section>
 <div class=lightbox id=lightbox><button id=lbClose aria-label="Close">×</button><img id=lbImg><div class=lb-cap id=lbCap></div></div>
-<footer><div class=foot-grid><div>An independent visual<br>exploration of Osun<br>State, Nigeria.</div><div>Discover<br>History<br>Stories<br>Gallery</div><div>About<br>Credits<br>References<br>Contact</div></div>
-<div class=giant>Dear Osun.</div><div class=small><span>© Dear Osun</span><span>Designed by Brem Chevy</span><span>Back to top ↑</span></div></footer>
+<footer><div class=foot-grid><div>An independent visual<br>exploration of Osun<br>State, Nigeria.</div><div><a href="#places">Discover</a><br><a href="#history">History</a><br><a href="#stories">Stories</a><br><a href="#gallery">Gallery</a></div><div><a href="#dimensions">Dimensions</a><br><a href="#gallery">Credits</a><br><a href="#history">References</a><br><a href="#top">Contact</a></div></div>
+<div class=giant>Dear Osun.</div><div class=small><span>© Dear Osun</span><span>Designed by Brem Chevy</span><a href="#top">Back to top ↑</a></div></footer>
 
 
 <script>
