@@ -51,7 +51,7 @@ footer{border-top:1px solid #e5e5e5;padding:54px 5% 34px}
 .small{display:flex;justify-content:space-between;border-top:1px solid #e5e5e5;padding-top:18px;font-size:13px;color:#666}
 @media(max-width:760px){.links{display:none}.hero-head,.intro,.places,.hist-grid,.people-copy{grid-template-columns:1fr}.hero-head{padding:44px 0 28px;gap:22px}h1{font-size:clamp(52px,16.5vw,84px)}.hero-img{height:58vh}.place:nth-child(n){margin:0}.intro{padding:90px 0}.places{padding-bottom:90px}.giant{font-size:clamp(56px,15vw,92px)}.foot-grid{flex-wrap:wrap}.small{flex-wrap:wrap;gap:8px 18px}}
 
-.hero-img,.ph,.hist-img,.full{transition:border-radius 1.2s cubic-bezier(.2,.8,.2,1),clip-path 1.2s cubic-bezier(.2,.8,.2,1)}
+ .hero-img,.ph,.hist-img,.full{border-radius:0 120px 0 120px;transition:border-radius 1.2s cubic-bezier(.2,.8,.2,1),clip-path 1.2s cubic-bezier(.2,.8,.2,1)}
 .edge-arch{border-radius:999px 999px 0 0}
 .edge-soft{border-radius:36px}
 .edge-leaf{border-radius:0 120px 0 120px}
@@ -136,18 +136,7 @@ footer{border-top:1px solid #e5e5e5;padding:54px 5% 34px}
 <footer><div class=foot-grid><div>An independent visual<br>exploration of Osun<br>State, Nigeria.</div><div>Discover<br>History<br>Stories<br>Gallery</div><div>About<br>Credits<br>References<br>Contact</div></div>
 <div class=giant>Dear Osun.</div><div class=small><span>© Dear Osun</span><span>Designed by Brem Chevy</span><span>Back to top ↑</span></div></footer>
 
-<script>
-const shapes=['','edge-arch','edge-wave'];
-let si=0;
-setInterval(()=>{
- si=(si+1)%shapes.length;
- document.querySelectorAll('.ph,.hist-img,.full').forEach((el,i)=>{
-  el.classList.remove(...shapes.filter(Boolean));
-  const next=shapes[(si+i)%shapes.length];
-  if(next)el.classList.add(next);
- });
-},6500);
-</script>
+
 <script>
 const heroPhotos=[
  ['real/falls2.jpg','Erin-Ijesha Waterfalls'],
