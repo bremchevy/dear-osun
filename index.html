@@ -93,11 +93,17 @@ footer{border-top:1px solid #e5e5e5;padding:54px 5% 34px}
 .reveal.in{opacity:1;transform:none}
 @media(max-width:760px){.story-grid,.g-grid{grid-template-columns:1fr}.g-grid figure:nth-child(even){margin-top:0}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+#typeTitle{min-height:.88em}
+#typeTitle .ch{display:inline-block;opacity:0;transform:translateY(.12em);animation:chIn .45s cubic-bezier(.2,.8,.2,1) forwards}
+#typeTitle .ch.it{font-style:italic}
+@keyframes chIn{to{opacity:1;transform:none}}
+.type-caret{display:inline-block;width:3px;height:.72em;background:#111;margin-left:6px;vertical-align:-.05em;animation:blink .8s steps(1) infinite}
 </style></head><body>
 <div class=wrap>
 <nav><a class=logo href="#">Dear Osun.</a><div class=links><a href="#places">Discover</a><a href="#history">History</a><a href="#stories">Stories</a><a href="#gallery">Gallery</a></div></nav>
-<header class=hero-head><h1><span class=write>Dear <em>Osun.</em></span><span class=caret></span></h1><div class="hero-side fade-up" style="animation-delay:1.5s"><b>Nigeria, West Africa</b>A visual exploration of place, people and culture.</div></header>
-<div class="hero-img fade-up" style="animation-delay:1.9s"><img src="real/falls2.jpg" alt="Erin-Ijesha Waterfalls"></div>
+<header class=hero-head><h1 id=typeTitle aria-label="Dear Osun."></h1><div class="hero-side fade-up" style="animation-delay:1.5s"><b>Nigeria, West Africa</b>A visual exploration of place, people and culture.</div></header>
+<div class="hero-img edge-leaf fade-up" style="animation-delay:1.9s"><img src="real/falls2.jpg" alt="Erin-Ijesha Waterfalls"></div>
 <div class=caption><span><b id=heroNum>01 / 05</b>&nbsp;&nbsp; <span id=heroName>Erin-Ijesha Waterfalls</span></span><span>Osun State, Nigeria&nbsp;&nbsp; <button class=arrow id=prevHero aria-label="Previous photo">←</button> <button class=arrow id=nextHero aria-label="Next photo">→</button></span></div>
 <section class=intro><div class=kicker>(01) &nbsp; About Osun</div><div><p>Osun is a place of <em>ancient stories,</em> sacred landscapes and <em>living traditions.</em><br><br>A place where the past and present exist side by side.</p><a class=link href="#">Discover Osun ↗</a></div></section>
 <div class=section-head><h2>Selected <em>places.</em></h2><a class=link href="#">View all ↗</a></div>
@@ -135,7 +141,7 @@ const shapes=['','edge-arch','edge-wave'];
 let si=0;
 setInterval(()=>{
  si=(si+1)%shapes.length;
- document.querySelectorAll('.hero-img,.ph,.hist-img,.full').forEach((el,i)=>{
+ document.querySelectorAll('.ph,.hist-img,.full').forEach((el,i)=>{
   el.classList.remove(...shapes.filter(Boolean));
   const next=shapes[(si+i)%shapes.length];
   if(next)el.classList.add(next);
@@ -205,4 +211,19 @@ document.querySelectorAll('.timeline > *').forEach(el=>{
    document.querySelector('.hist-copy p').textContent=era[2];},260);};
 });
 document.querySelector('.hist-img img').style.transition='opacity .45s ease';
+</script>
+<script>
+(function(){
+ const title=document.getElementById('typeTitle');
+ const text='Dear Osun.';
+ [...text].forEach((c,i)=>{
+  const span=document.createElement('span');
+  span.className='ch'+(i>=5?' it':'');
+  span.textContent=c===' '?'\u00a0':c;
+  span.style.animationDelay=(0.25+i*0.16)+'s';
+  title.appendChild(span);
+ });
+ const caret=document.createElement('span');caret.className='type-caret';title.appendChild(caret);
+ setTimeout(()=>caret.remove(),0.25*1000+text.length*160+1400);
+})();
 </script></body></html>
