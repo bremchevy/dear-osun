@@ -259,7 +259,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 .dim p{opacity:0;transition:.3s}
 .dim:hover p{opacity:1}
 .dim:hover .ph img{opacity:.15}
-</style></head><body id=top>
+.story{cursor:pointer}.g-grid img{width:100%;height:320px;object-fit:cover;border-radius:28px 28px 0 0}</style></head><body id=top>
 <div class=wrap>
 <nav><a class=logo href="#top"><img src="real/seal.png" alt="Osun seal" style="width:46px;height:46px;border-radius:50%;vertical-align:middle"></a><div class=links><a href="#places">Discover</a><a href="#history">History</a><a href="#stories">Stories</a><a href="#gallery">Gallery</a></div></nav>
 <header class=hero-head><h1 id=typeTitle aria-label="Dear Osun."></h1><div class="hero-side fade-up" style="animation-delay:1.5s"><b>Nigeria, West Africa</b>A visual exploration of place, people and culture.</div></header>
@@ -476,4 +476,16 @@ _origPlaceClicks.forEach(el=>el.addEventListener('click',()=>{
  if(next)next.onclick=()=>{show(di+1);restart()};
 }));
 document.getElementById('dClose').addEventListener('click',()=>clearInterval(detailTimer));
+</script>
+<script>
+const ARTICLES=[
+['Culture','A river and a living tradition.','real/shrine-sunset.jpg','Every August, Osogbo gathers by the Osun River for the Osun-Osogbo festival, honouring the goddess Osun. The Sacred Grove, a UNESCO World Heritage Site since 2005, protects shrines, sculptures and forest along the river.'],
+['Craft','Stories written in colour.','real/ede-market.jpg','From adire cloth to market colour in Ede and Osogbo, craft in Osun is daily life made visible — dyers, weavers and traders carrying patterns older than the state itself.'],
+['Art','The artists of Osogbo.','real/mbari.jpg','Mbari Mbayo made Osogbo a global art centre. Susanne Wenger and local artists filled the grove and city with sculpture, painting and theatre that still defines Osun creativity.']];
+document.querySelectorAll('.story').forEach((el,i)=>el.onclick=()=>{
+ let o=document.getElementById('articleOverlay');
+ if(!o){o=document.createElement('div');o.id='articleOverlay';o.style.cssText='position:fixed;inset:0;background:#fff;z-index:40;overflow:auto;padding:80px 5%';document.body.appendChild(o)}
+ const a=ARTICLES[i];
+ o.innerHTML='<button onclick="articleOverlay.remove()" style="float:right;font-size:32px;border:0;background:none;cursor:pointer">×</button><small style="letter-spacing:.3em;text-transform:uppercase;color:#666">'+a[0]+'</small><h2 style="margin:20px 0 36px">'+a[1]+'</h2><img src="'+a[2]+'" style="width:100%;height:60vh;object-fit:cover;border-radius:44px 44px 0 0"><p style="font-size:20px;line-height:1.8;color:#292929;max-width:760px;margin:44px auto">'+a[3]+'</p>';
+});
 </script></body></html>
