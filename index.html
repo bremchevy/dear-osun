@@ -202,6 +202,14 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 .detail-stack img{width:100%;height:100%!important;object-fit:cover}
 .detail-stack figcaption{position:absolute;left:22px;bottom:18px;color:#fff;font-size:14px;text-shadow:0 2px 14px rgba(0,0,0,.7);padding:0}
 @media(max-width:760px){.detail-stack{height:52vh!important}}
+
+.detail-grid{grid-template-columns:1fr 1fr!important;align-items:start}
+.detail-stack{height:74vh!important}
+.detail-grid>div:last-child{columns:1!important;margin-top:0!important}
+.detail-nav{display:flex;gap:18px;align-items:center;margin-top:18px;font-size:14px;color:#666}
+.detail-nav button{border:0;background:none;font-size:24px;cursor:pointer;color:#111;padding:4px 8px}
+.detail-nav button:hover{text-decoration:underline}
+@media(max-width:760px){.detail-grid{grid-template-columns:1fr!important}.detail-stack{height:52vh!important}}
 </style></head><body id=top>
 <div class=wrap>
 <nav><a class=logo href="#top">Dear Osun.</a><div class=links><a href="#places">Discover</a><a href="#history">History</a><a href="#stories">Stories</a><a href="#gallery">Gallery</a></div></nav>
@@ -373,7 +381,8 @@ document.querySelectorAll('.place').forEach((el,i)=>{
   document.getElementById('dStack').innerHTML=(d.stack||[[d.img,d.title]]).map(x=>`<figure><img src="${x[0]}"><figcaption>${x[1]}</figcaption></figure>`).join('');
   document.getElementById('dFacts').innerHTML=d.facts.map(f=>`<div><span>${f[0]}</span><b>${f[1]}</b></div>`).join('');
   document.getElementById('dBody').innerHTML=d.body.map(t=>`<p>${t}</p>`).join('');
-  detail.classList.add('open');detail.scrollTop=0;document.body.style.overflow='hidden';};
+  if(!document.getElementById('dNav')){const nav=document.createElement('div');nav.className='detail-nav';nav.id='dNav';nav.innerHTML='<button id=dPrev>←</button><span id=dCount></span><button id=dNext>→</button>';document.getElementById('dStack').after(nav);}
+ detail.classList.add('open');detail.scrollTop=0;document.body.style.overflow='hidden';};
 });
 function closeDetail(){detail.classList.remove('open');document.body.style.overflow=''}
 document.getElementById('dClose').onclick=closeDetail;
@@ -387,7 +396,14 @@ _origPlaceClicks.forEach(el=>el.addEventListener('click',()=>{
  const figs=[...document.querySelectorAll('#dStack figure')];
  if(!figs.length)return;
  let di=0;figs.forEach((f,i)=>f.classList.toggle('active',i===0));
- detailTimer=setInterval(()=>{di=(di+1)%figs.length;figs.forEach((f,i)=>f.classList.toggle('active',i===di))},4000);
+ const count=document.getElementById('dCount');
+ const show=n=>{di=(n+figs.length)%figs.length;figs.forEach((f,i)=>f.classList.toggle('active',i===di));if(count)count.textContent=String(di+1).padStart(2,'0')+' / '+String(figs.length).padStart(2,'0')};
+ show(0);
+ const restart=()=>{clearInterval(detailTimer);detailTimer=setInterval(()=>show(di+1),4000)};
+ restart();
+ const prev=document.getElementById('dPrev'),next=document.getElementById('dNext');
+ if(prev)prev.onclick=()=>{show(di-1);restart()};
+ if(next)next.onclick=()=>{show(di+1);restart()};
 }));
 document.getElementById('dClose').addEventListener('click',()=>clearInterval(detailTimer));
 </script></body></html>
