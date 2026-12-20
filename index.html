@@ -241,7 +241,14 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 .findplace a{display:block;background:#fff;border-radius:14px;padding:20px 24px;margin-bottom:14px}
 .findplace img{width:100%;height:100%;min-height:420px;object-fit:cover;border-radius:20px}
 @media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.findplace{grid-template-columns:1fr;padding:28px}}
-.faces{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:0 5% 60px}.face{border:0;background:none;text-align:left;cursor:pointer;padding:0}.face img{width:100%;height:320px;object-fit:cover;border-radius:28px 28px 0 0}.face b{font-family:'Instrument Serif',serif;font-size:30px;font-weight:400;display:block;margin-top:14px}.person-detail{margin:0 5% 120px;border-top:1px solid #111;padding-top:40px;display:none}.person-detail.open{display:grid;grid-template-columns:1fr 1fr;gap:56px}.person-detail img{width:100%;height:440px;object-fit:cover}@media(max-width:760px){.faces{grid-template-columns:1fr 1fr}.person-detail.open{grid-template-columns:1fr}}</style></head><body id=top>
+.faces{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:0 5% 60px}.face{border:0;background:none;text-align:left;cursor:pointer;padding:0}.face img{width:100%;height:320px;object-fit:cover;border-radius:28px 28px 0 0}.face b{font-family:'Instrument Serif',serif;font-size:30px;font-weight:400;display:block;margin-top:14px}.person-detail{margin:0 5% 120px;border-top:1px solid #111;padding-top:40px;display:none}.person-detail.open{display:grid;grid-template-columns:1fr 1fr;gap:56px}.person-detail img{width:100%;height:440px;object-fit:cover}@media(max-width:760px){.faces{grid-template-columns:1fr 1fr}.person-detail.open{grid-template-columns:1fr}}
+.dim-wrap{display:grid;grid-template-columns:1fr 340px;gap:56px;padding:0 5%}
+.dim-side{position:sticky;top:100px;align-self:start;border-left:1px solid #111;padding-left:28px}
+.dim-side a{display:block;padding:16px 0;border-bottom:1px solid #e5e5e5}
+.dim-side b{font-family:'Instrument Serif',serif;font-size:24px;font-weight:400;display:block}
+.dim-side span{color:#666;font-size:14px;line-height:1.5}
+@media(max-width:760px){.dim-wrap{grid-template-columns:1fr}.dim-side{position:static}}
+</style></head><body id=top>
 <div class=wrap>
 <nav><a class=logo href="#top"><img src="real/seal.png" alt="Osun seal" style="width:46px;height:46px;border-radius:50%;vertical-align:middle"></a><div class=links><a href="#places">Discover</a><a href="#history">History</a><a href="#stories">Stories</a><a href="#gallery">Gallery</a></div></nav>
 <header class=hero-head><h1 id=typeTitle aria-label="Dear Osun."></h1><div class="hero-side fade-up" style="animation-delay:1.5s"><b>Nigeria, West Africa</b>A visual exploration of place, people and culture.</div></header>
@@ -278,14 +285,14 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 
 <section class=dimensions id=dimensions>
 <div class=section-head><h2>Explore the <em>dimensions</em> of Osun.</h2></div>
-<div class=dim-grid>
+<div class=dim-wrap><div><div class=dim-grid>
 <article class="dim reveal"><div class=ph><img src="real/grove-entrance.jpg"></div><small>01</small><h3>Culture &amp; Heritage</h3><p>Festivals, traditional institutions, Yoruba history and cultural practices.</p></article>
 <article class="dim reveal"><div class=ph><img src="real/falls2.jpg"></div><small>02</small><h3>Tourism &amp; Nature</h3><p>Waterfalls, forests, landscapes and tourist attractions.</p></article>
 <article class="dim reveal"><div class=ph><img src="real/oduduwa.jpg"></div><small>03</small><h3>History</h3><p>Ancient kingdoms, historical figures and archaeological heritage.</p></article>
 <article class="dim reveal"><div class=ph><img src="real/ede-market.jpg"></div><small>04</small><h3>Economy</h3><p>Agriculture, commerce, industries and investment opportunities.</p></article>
 <article class="dim reveal"><div class=ph><img src="real/oau.jpg"></div><small>05</small><h3>Education</h3><p>Universities, institutions and educational opportunities.</p></article>
 <article class="dim reveal"><div class=ph><img src="real/mbari.jpg"></div><small>06</small><h3>People &amp; Lifestyle</h3><p>Food, language, traditions and everyday life.</p></article>
-</div></section>
+</div></section></div><aside class=dim-side><a href="story.html"><b>Culture & Heritage</b><span>Festivals, traditional institutions, Yoruba history.</span></a><a href="#places"><b>Tourism & Nature</b><span>Waterfalls, forests, sacred grove.</span></a><a href="story.html"><b>History</b><span>Ancient kingdoms to 1991 creation.</span></a><a href="story.html"><b>Economy</b><span>Agriculture, commerce, minerals.</span></a><a href="story.html"><b>Education</b><span>OAU, universities, institutions.</span></a><a href="people.html"><b>People & Lifestyle</b><span>Kings, governors, everyday life.</span></a></aside></div>
 <section class=stories id=stories>
 <div class=section-head><h2>Stories.</h2><a class=link href="#gallery">All stories ↗</a></div>
 <div class=story-grid>
