@@ -236,6 +236,14 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 .chapter img{display:block;margin:28px 0 0}
 .chapter:nth-of-type(even) img{margin-left:auto}
 .chapter:nth-of-type(odd) img{margin-right:auto}
+
+.chapter{display:grid!important;grid-template-columns:.85fr 1.15fr!important;gap:56px!important;align-items:start}
+.chapter>div:first-child{grid-column:1}
+.chapter>div:last-child{grid-column:2}
+.chapter img{width:100%!important;height:520px!important;object-fit:cover;border-radius:0!important;clip-path:none!important;margin:0!important;transform:none!important;box-shadow:none!important}
+.chapter:nth-of-type(even)>div:first-child{order:2}
+.chapter:nth-of-type(even)>div:last-child{order:1}
+@media(max-width:760px){.chapter{grid-template-columns:1fr!important}.chapter img{height:340px!important}}
 </style></head><body id=top><div class=wrap>
 <nav><a class=logo href="index.html"><img src="real/seal.png" alt="Osun seal" style="width:46px;height:46px;border-radius:50%;vertical-align:middle"></a><div class=links><a href="index.html#places">Discover</a><a href="index.html#history">History</a><a href="index.html#stories">Stories</a><a href="index.html#gallery">Gallery</a></div></nav>
 </div><section class=osun-story id=osun-story>
