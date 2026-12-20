@@ -237,7 +237,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 <nav><a class=logo href="#top">Dear Osun.</a><div class=links><a href="#places">Discover</a><a href="#history">History</a><a href="#stories">Stories</a><a href="#gallery">Gallery</a></div></nav>
 <header class=hero-head><h1 id=typeTitle aria-label="Dear Osun."></h1><div class="hero-side fade-up" style="animation-delay:1.5s"><b>Nigeria, West Africa</b>A visual exploration of place, people and culture.</div></header>
 <div class="hero-img edge-leaf fade-up" style="animation-delay:1.9s"><img src="real/shrine-sunset.jpg" alt="Shrine Sunset, Osun River"></div>
-<div class=caption><span><b id=heroNum>01 / 08</b>&nbsp;&nbsp; <span id=heroName>Shrine Sunset, Osun River</span></span><span>Osun State, Nigeria&nbsp;&nbsp; <button class=arrow id=prevHero aria-label="Previous photo">←</button> <button class=arrow id=nextHero aria-label="Next photo">→</button></span></div>
+<div class=caption><span><b id=heroNum>01 / 09</b>&nbsp;&nbsp; <span id=heroName>Shrine Sunset, Osun River</span></span><span>Osun State, Nigeria&nbsp;&nbsp; <button class=arrow id=prevHero aria-label="Previous photo">←</button> <button class=arrow id=nextHero aria-label="Next photo">→</button></span></div>
 <section class=intro><div class=kicker>(01) &nbsp; About Osun</div><div><p>Osun is a place of <em>ancient stories,</em> sacred landscapes and <em>living traditions.</em><br><br>A place where the past and present exist side by side.</p><a class=link href="#places">Discover Osun ↗</a></div></section>
 <div class=section-head><h2>Selected <em>places.</em></h2><a class=link href="#gallery">View all ↗</a></div>
 <section class=places id=places>
@@ -297,14 +297,15 @@ const heroPhotos=[
  ['real/opa.jpg','Ile-Ife'],
  ['real/first-palace.jpg','First Palace, Sacred Grove'],
  ['real/grove-forest.jpg','Sacred Grove Forest'],
- ['real/olumirin-tree.jpg','Olumirin, Erin-Ijesha']
+ ['real/olumirin-tree.jpg','Olumirin, Erin-Ijesha'],
+ ['real/ata-oja-palace.jpg',"Ataoja's Palace, Osogbo"]
 ];
 let hi=0;
 const heroImg=document.querySelector('.hero-img img');
 function showHero(n){hi=(n+heroPhotos.length)%heroPhotos.length;
  heroImg.style.opacity=0;
  setTimeout(()=>{heroImg.src=heroPhotos[hi][0];heroImg.onload=()=>heroImg.style.opacity=1;
- document.getElementById('heroNum').textContent=String(hi+1).padStart(2,'0')+' / 08';
+ document.getElementById('heroNum').textContent=String(hi+1).padStart(2,'0')+' / 09';
  document.getElementById('heroName').textContent=heroPhotos[hi][1];},260);}
 heroImg.style.transition='opacity .45s ease,transform .8s cubic-bezier(.2,.8,.2,1)';
 let heroTimer=setInterval(()=>showHero(hi+1),5000);
