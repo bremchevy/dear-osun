@@ -259,7 +259,14 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 .dim p{opacity:0;transition:.3s}
 .dim:hover p{opacity:1}
 .dim:hover .ph img{opacity:.15}
-.story{cursor:pointer}.g-grid img{width:100%;height:320px;object-fit:cover;border-radius:28px 28px 0 0}</style></head><body id=top>
+.story{cursor:pointer}.g-grid img{width:100%;height:320px;object-fit:cover;border-radius:28px 28px 0 0}
+img{object-fit:cover}
+.ph{overflow:hidden}
+.ph img{width:100%!important;height:100%!important}
+.g-grid{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:20px!important}
+.g-grid figure{margin:0}
+@media(max-width:760px){.g-grid{grid-template-columns:1fr 1fr!important}}
+</style></head><body id=top>
 <div class=wrap>
 <nav><a class=logo href="#top"><img src="real/seal.png" alt="Osun seal" style="width:46px;height:46px;border-radius:50%;vertical-align:middle"></a><div class=links><a href="#places">Discover</a><a href="#history">History</a><a href="#stories">Stories</a><a href="#gallery">Gallery</a></div></nav>
 <header class=hero-head><h1 id=typeTitle aria-label="Dear Osun."></h1><div class="hero-side fade-up" style="animation-delay:1.5s"><b>Nigeria, West Africa</b>A visual exploration of place, people and culture.</div></header>
