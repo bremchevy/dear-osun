@@ -210,6 +210,13 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 .detail-nav button{border:0;background:none;font-size:24px;cursor:pointer;color:#111;padding:4px 8px}
 .detail-nav button:hover{text-decoration:underline}
 @media(max-width:760px){.detail-grid{grid-template-columns:1fr!important}.detail-stack{height:52vh!important}}
+
+.detail{position:fixed!important;inset:0!important;background:#fff!important;z-index:30!important;overflow:auto!important}
+.detail-inner{position:relative!important;height:auto!important}
+.detail-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:64px!important}
+.detail-stack{position:relative!important;height:74vh!important;overflow:hidden!important}
+.detail-stack figure{position:absolute!important;inset:0!important;margin:0!important;transform:none!important}
+@media(max-width:760px){.detail-grid{grid-template-columns:1fr!important}}
 </style></head><body id=top>
 <div class=wrap>
 <nav><a class=logo href="#top">Dear Osun.</a><div class=links><a href="#places">Discover</a><a href="#history">History</a><a href="#stories">Stories</a><a href="#gallery">Gallery</a></div></nav>
