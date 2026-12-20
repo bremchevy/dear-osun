@@ -159,6 +159,17 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 .detail-grid p:first-of-type{font-family:"Instrument Serif",serif;font-size:30px;line-height:1.35;color:#111}
 .facts{margin-top:44px}
 @media(max-width:760px){.detail-grid{grid-template-columns:1fr!important}.detail-stack{position:static}}
+
+.detail-grid{grid-template-columns:1.05fr .95fr!important}
+.detail-stack{gap:0!important;position:static!important}
+.detail-stack figure{position:sticky;top:90px;margin-bottom:56px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.detail-stack figure:nth-child(1){transform:rotate(-1.2deg)}
+.detail-stack figure:nth-child(2){margin-left:64px;transform:rotate(1.4deg)}
+.detail-stack figure:nth-child(3){margin-right:64px;transform:rotate(-.8deg)}
+.detail-stack figure:nth-child(4){margin-left:44px;transform:rotate(1deg)}
+.detail-stack img{box-shadow:0 34px 80px rgba(0,0,0,.18)}
+.detail h2{font-size:clamp(64px,9vw,132px)}
+@media(max-width:760px){.detail-stack figure:nth-child(n){margin-left:0;margin-right:0}}
 </style></head><body id=top>
 <div class=wrap>
 <nav><a class=logo href="#top">Dear Osun.</a><div class=links><a href="#places">Discover</a><a href="#history">History</a><a href="#stories">Stories</a><a href="#gallery">Gallery</a></div></nav>
