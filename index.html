@@ -112,6 +112,17 @@ footer{border-top:1px solid #e5e5e5;padding:54px 5% 34px}
 
 .hero-img{border-radius:0!important;height:92vh!important}
 @media(max-width:760px){.hero-img{height:72vh!important}}
+
+.dimensions{padding:0 5% 150px}
+.dim-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 36px}
+.dim .ph{aspect-ratio:4/5!important;height:auto!important}
+.dim .ph img{height:100%!important;object-fit:cover!important}
+.dim small{display:block;margin-top:18px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#666}
+.dim h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:40px;line-height:1.02;margin:10px 0}
+.dim p{font-size:16px;line-height:1.6;color:#292929;margin:0}
+.dim:hover h3{text-decoration:underline;text-underline-offset:5px}
+.dim:hover img{transform:scale(1.04)}
+@media(max-width:760px){.dim-grid{grid-template-columns:1fr}}
 </style></head><body>
 <div class=wrap>
 <nav><a class=logo href="#">Dear Osun.</a><div class=links><a href="#places">Discover</a><a href="#history">History</a><a href="#stories">Stories</a><a href="#gallery">Gallery</a></div></nav>
@@ -133,6 +144,17 @@ footer{border-top:1px solid #e5e5e5;padding:54px 5% 34px}
 <section class=people><div class=full><img src="real/grove-sunset.jpg"></div>
 <div class=people-copy><h2>The people<br><em>make the place.</em></h2><div><p>Beyond its landscapes and landmarks are the people who give Osun its identity.</p><a class=link href="#">Meet the people ↗</a></div></div></section>
 
+
+<section class=dimensions id=dimensions>
+<div class=section-head><h2>Explore the <em>dimensions</em> of Osun.</h2></div>
+<div class=dim-grid>
+<article class="dim reveal"><div class=ph><img src="real/grove-entrance.jpg"></div><small>01</small><h3>Culture &amp; Heritage</h3><p>Festivals, traditional institutions, Yoruba history and cultural practices.</p></article>
+<article class="dim reveal"><div class=ph><img src="real/falls2.jpg"></div><small>02</small><h3>Tourism &amp; Nature</h3><p>Waterfalls, forests, landscapes and tourist attractions.</p></article>
+<article class="dim reveal"><div class=ph><img src="real/oduduwa.jpg"></div><small>03</small><h3>History</h3><p>Ancient kingdoms, historical figures and archaeological heritage.</p></article>
+<article class="dim reveal"><div class=ph><img src="real/ede-market.jpg"></div><small>04</small><h3>Economy</h3><p>Agriculture, commerce, industries and investment opportunities.</p></article>
+<article class="dim reveal"><div class=ph><img src="real/oau.jpg"></div><small>05</small><h3>Education</h3><p>Universities, institutions and educational opportunities.</p></article>
+<article class="dim reveal"><div class=ph><img src="real/mbari.jpg"></div><small>06</small><h3>People &amp; Lifestyle</h3><p>Food, language, traditions and everyday life.</p></article>
+</div></section>
 <section class=stories id=stories>
 <div class=section-head><h2>Stories.</h2><a class=link href="#gallery">All stories ↗</a></div>
 <div class=story-grid>
@@ -198,7 +220,7 @@ document.getElementById('lbClose').onclick=()=>document.getElementById('lightbox
 document.getElementById('lightbox').onclick=e=>{if(e.target.id==='lightbox')e.target.classList.remove('open')};
 addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lightbox').classList.remove('open')});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
-document.querySelectorAll('.place,.story,.intro,.hist-grid,.people-copy').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+document.querySelectorAll('.place,.story,.dim,.intro,.hist-grid,.people-copy').forEach(el=>{el.classList.add('reveal');io.observe(el)});
 // history timeline
 const eras={
  'Early History':['real/oduduwa.jpg','Where it all began.','Long before the creation of Osun State, the region was home to influential Yoruba communities and kingdoms.'],
