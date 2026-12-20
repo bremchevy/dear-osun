@@ -305,7 +305,7 @@ figure{margin:0}
 <section class=findplace><div><h2 style="margin:0 0 32px">Find a <em>place.</em></h2>
 <a href="#places">Nature — Waterfalls & Grove ↗</a>
 <a href="#places">Royalty — Palaces ↗</a>
-<a href="#cities">Cities — Osogbo to Ila-Orangun ↗</a>
+<a href="people.html">People — Kings, governors &amp; figures ↗</a>
 <a href="#gallery">Gallery — All photos ↗</a>
 <a href="story.html">Story — Beginning to today ↗</a></div>
 <img src="real/grove-01.jpg" alt="Osun River"></section><section class=people><div class=full><img src="real/grove-sunset.jpg"></div>
@@ -336,7 +336,7 @@ figure{margin:0}
 <section id=submit-photo style="padding:120px 5%">
 <div class=kicker>(Gallery)</div>
 <h2 style="margin:20px 0 16px">Submit a <em>picture.</em></h2>
-<p style="color:#666;max-width:640px;line-height:1.7">Share Osun through your eyes. Pick a tag, choose the city, tag people in it. Chevy approves before it appears in the gallery.</p>
+<p style="color:#666;max-width:640px;line-height:1.7">Share Osun through your eyes. Pick a tag and choose the city. Chevy approves before it appears in the gallery.</p>
 <form id=submitForm style="display:grid;gap:16px;max-width:640px;margin-top:36px">
 <select required style="padding:16px;border:1px solid #e5e5e5;font:inherit"><option value="">Tag — what kind of image?</option><option>Culture</option><option>Festivals</option><option>Nature & Rivers</option><option>History</option><option>People</option><option>Architecture</option><option>Food & Markets</option><option>Education</option><option>Tourism</option><option>Everyday Life</option></select>
 <select required style="padding:16px;border:1px solid #e5e5e5;font:inherit"><option value="">City</option><option>Osogbo</option><option>Ile-Ife</option><option>Ilesa</option><option>Ede</option><option>Iwo</option><option>Ikirun</option><option>Ejigbo</option><option>Ila-Orangun</option><option>Other</option></select>
@@ -349,11 +349,24 @@ figure{margin:0}
 const sb=supabase.createClient('https://ymngonnlesmlvhbyaslf.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inltbmdvbm5sZXNtbHZoYnlhc2xmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3MzkyNDcsImV4cCI6MjExMzMxNTI0N30.64WemBw30VWgJU5-BKpwizF_zG08q1q0ZCwUHPPWeCw');
 document.getElementById('submitForm').addEventListener('submit',async e=>{e.preventDefault();
 const f=e.target,tag=f.querySelectorAll('select')[0].value,city=f.querySelectorAll('select')[1].value,file=f.querySelector('input[type=file]').files[0];
-let url='';
-if(file){const path=Date.now()+'-'+file.name;const up=await sb.storage.from('gallery').upload(path,file);if(!up.error)url=sb.storage.from('gallery').getPublicUrl(path).data.publicUrl}
-await sb.from('submissions').insert({tag,city,image_url:url,status:'pending'});
+const btn=f.querySelector('button'),msg=document.getElementById('submitMsg');
+btn.disabled=true;btn.textContent='Sending…';msg.textContent='';
+try{
+if(!file)throw new Error('Choose a picture first.');
+const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'-');
+const path=Date.now()+'-'+safe;
+const up=await sb.storage.from('gallery').upload(path,file);
+if(up.error)throw up.error;
+const url=sb.storage.from('gallery').getPublicUrl(path).data.publicUrl;
+const ins=await sb.from('submissions').insert({tag,city,image_url:url,status:'pending'});
+if(ins.error)throw ins.error;
+}catch(err){
+btn.disabled=false;btn.textContent='Submit for approval ↗';
+msg.textContent='Sorry — your picture did not send. Please try again.';
+console.error(err);return;
+}
 e.target.innerHTML='<div style="text-align:center;padding:64px 32px;border:1px solid #111"><div style="font-size:64px">✓</div><h3 style="font-family:Instrument Serif,serif;font-size:44px;font-weight:400;margin:16px 0">Thank you.</h3><p style="color:#666;line-height:1.7">Your picture is received and pending Chevy approval.<br>Once approved, it will appear in the Dear Osun gallery.</p><a href="#gallery" style="display:inline-block;margin-top:24px;background:#111;color:#fff;padding:16px 28px">View gallery ↗</a></div>'})</script>
-<footer><div class=foot-grid><div>An independent visual<br>exploration of Osun<br>State, Nigeria.</div><div><a href="#places">Discover</a><br><a href="#history">History</a><br><a href="#stories">Stories</a><br><a href="#gallery">Gallery</a></div><div><a href="#dimensions">Dimensions</a><br><a href="#gallery">Credits</a><br><a href="#history">References</a><br><a href="#top">Contact</a></div></div>
+<footer><div class=foot-grid><div>An independent visual<br>exploration of Osun<br>State, Nigeria.</div><div><a href="#places">Discover</a><br><a href="#history">History</a><br><a href="#stories">Stories</a><br><a href="#gallery">Gallery</a></div><div><a href="people.html">People</a><br><a href="#gallery">Credits</a><br><a href="#history">References</a><br><a href="#top">Contact</a></div></div>
 <div class=giant>Dear Osun.</div><div class=small><span>© Dear Osun</span><span>Designed by Brem Chevy</span><a href="#top">Back to top ↑</a></div></footer>
 
 
@@ -399,6 +412,15 @@ function renderGallery(f='all'){ggrid.innerHTML=gallery.filter(g=>f==='all'||g[2
   document.getElementById('lbCap').textContent=fig.dataset.cap+' — Osun State, Nigeria';
   document.getElementById('lightbox').classList.add('open');});}
 renderGallery();
+(async()=>{try{
+ const cat={'Nature & Rivers':'nature','Architecture':'architecture','Everyday Life':'city','Food & Markets':'city'};
+ const {data,error}=await sb.from('submissions').select('tag,city,image_url').eq('status','approved').not('image_url','is',null).neq('image_url','').order('created_at',{ascending:false});
+ if(error||!data||!data.length)return;
+ const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ data.forEach(r=>gallery.unshift([esc(r.image_url),esc([r.tag,r.city].filter(Boolean).join(' · ')||'Osun'),cat[r.tag]||'culture']));
+ const active=document.querySelector('.filters button.active');
+ renderGallery(active?active.dataset.f:'all');
+}catch(e){console.error(e)}})();
 document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));
  b.classList.add('active');renderGallery(b.dataset.f);});
