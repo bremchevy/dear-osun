@@ -329,7 +329,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 <button style="background:#111;color:#fff;border:0;padding:18px;font:inherit;cursor:pointer">Submit for approval ↗</button>
 <p id=submitMsg style="color:#666"></p>
 </form></section>
-<script>document.getElementById('submitForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('submitMsg').textContent='Received — pending Chevy approval in the admin space.';e.target.reset()})</script>
+<script>document.getElementById('submitForm').addEventListener('submit',e=>{e.preventDefault();e.target.innerHTML='<div style="text-align:center;padding:64px 32px;border:1px solid #111"><div style="font-size:64px">✓</div><h3 style="font-family:Instrument Serif,serif;font-size:44px;font-weight:400;margin:16px 0">Thank you.</h3><p style="color:#666;line-height:1.7">Your picture is received and pending Chevy approval.<br>Once approved, it will appear in the Dear Osun gallery.</p><a href="#gallery" style="display:inline-block;margin-top:24px;background:#111;color:#fff;padding:16px 28px">View gallery ↗</a></div>'})</script>
 <footer><div class=foot-grid><div>An independent visual<br>exploration of Osun<br>State, Nigeria.</div><div><a href="#places">Discover</a><br><a href="#history">History</a><br><a href="#stories">Stories</a><br><a href="#gallery">Gallery</a></div><div><a href="#dimensions">Dimensions</a><br><a href="#gallery">Credits</a><br><a href="#history">References</a><br><a href="#top">Contact</a></div></div>
 <div class=giant>Dear Osun.</div><div class=small><span>© Dear Osun</span><span>Designed by Brem Chevy</span><a href="#top">Back to top ↑</a></div></footer>
 
