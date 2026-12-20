@@ -195,6 +195,13 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 .detail-grid p{break-inside:avoid}
 .facts{break-inside:avoid}
 @media(max-width:760px){.detail-stack{grid-template-columns:1fr!important}.detail-grid>div:last-child{columns:1}}
+
+.detail-stack{display:block!important;height:68vh!important;overflow:hidden!important;position:relative}
+.detail-stack figure{position:absolute!important;inset:0;opacity:0;transition:opacity .9s ease}
+.detail-stack figure.active{opacity:1}
+.detail-stack img{width:100%;height:100%!important;object-fit:cover}
+.detail-stack figcaption{position:absolute;left:22px;bottom:18px;color:#fff;font-size:14px;text-shadow:0 2px 14px rgba(0,0,0,.7);padding:0}
+@media(max-width:760px){.detail-stack{height:52vh!important}}
 </style></head><body id=top>
 <div class=wrap>
 <nav><a class=logo href="#top">Dear Osun.</a><div class=links><a href="#places">Discover</a><a href="#history">History</a><a href="#stories">Stories</a><a href="#gallery">Gallery</a></div></nav>
@@ -371,4 +378,16 @@ document.querySelectorAll('.place').forEach((el,i)=>{
 function closeDetail(){detail.classList.remove('open');document.body.style.overflow=''}
 document.getElementById('dClose').onclick=closeDetail;
 addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail()});
+</script>
+<script>
+let detailTimer=null;
+const _origPlaceClicks=document.querySelectorAll('.place');
+_origPlaceClicks.forEach(el=>el.addEventListener('click',()=>{
+ clearInterval(detailTimer);
+ const figs=[...document.querySelectorAll('#dStack figure')];
+ if(!figs.length)return;
+ let di=0;figs.forEach((f,i)=>f.classList.toggle('active',i===0));
+ detailTimer=setInterval(()=>{di=(di+1)%figs.length;figs.forEach((f,i)=>f.classList.toggle('active',i===di))},4000);
+}));
+document.getElementById('dClose').addEventListener('click',()=>clearInterval(detailTimer));
 </script></body></html>
